@@ -1,0 +1,16 @@
+.app { max-width: 820px; margin: 0 auto; padding: 24px; }
+.card {
+  background: #171a21; border: 1px solid #262b36; border-radius: 10px;
+  padding: 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px;
+}
+input, textarea, select {
+  padding: 10px; border-radius: 8px; border: 1px solid #2c3340;
+  background: #0f1115; color: inherit; font: inherit;
+}
+button {
+  padding: 10px 14px; border-radius: 8px; border: 0;
+  background: #4f8cff; color: white; font-weight: 600; cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.error { color: #ff6b6b; }
+.tailored { border-top: 1px solid #2c3340; padding-top: 10px; }
