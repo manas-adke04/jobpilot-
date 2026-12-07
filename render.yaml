@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: jobpilot
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix server install && npm --prefix client install && npm run build --prefix client
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: MONGO_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

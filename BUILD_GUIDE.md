@@ -585,12 +585,12 @@ git branch -M main
 git push -u origin main
 ```
 
-2. **Render** → New → **Web Service** → connect the repo.
-3. Settings:
-   - **Build Command:** `npm install --prefix server && npm install --prefix client && npm run build --prefix client`
+2. **Atlas → Network Access → + Add IP Address → `0.0.0.0/0`** (Render's IPs change, so the whole range is needed; it's a dev project, revisit before storing anything real).
+3. **Render** → New → **Blueprint** → connect the repo (picks up `render.yaml`), or New → **Web Service** with:
+   - **Build Command:** `npm --prefix server install && npm --prefix client install && npm run build --prefix client`
    - **Start Command:** `node server/index.js`
    - **Root Directory:** leave empty
-4. **Environment variables:** `MONGO_URI`, `GEMINI_API_KEY`, `GEMINI_MODEL`.
+4. **Environment variables** (Blueprint asks for the two marked `sync: false`): `MONGO_URI`, `GEMINI_API_KEY`. `GEMINI_MODEL` and `NODE_ENV` come from `render.yaml`.
 5. Deploy. Render auto-detects `PORT`, which you already handle.
 
 ### ✅ Checkpoint
