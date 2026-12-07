@@ -36,15 +36,20 @@ async function callGemini(model, prompt) {
 
 export async function tailorApplication({ company, role, jdText }) {
   const prompt = `You are helping a final-year web development student apply for a job.
+The student's real skills: JavaScript, React, Node.js, Express, MongoDB, HTML, CSS, Git.
 Company: ${company}
 Role: ${role}
 Job description:
 ${jdText}
 
+Rules:
+- Use only the skills listed above. Never invent tools, libraries, employers, metrics or years of experience.
+- Bullets must describe plausible student project work, not enterprise achievements.
+
 Return ONLY valid JSON with exactly this shape:
 {
   "fitSummary": "2 sentences on how well the candidate fits, honest about gaps",
-  "bullets": ["5 resume bullet points tailored to this job description, using only React/Node/Express/MongoDB skills"],
+  "bullets": ["5 resume bullet points tailored to this job description, using only the listed skills"],
   "coverLetter": "a 120-150 word cover letter, no placeholders like [your name]"
 }`;
 

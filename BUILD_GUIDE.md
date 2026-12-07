@@ -673,6 +673,8 @@ console.error("JobPilot MCP server running");
 
 **Critical:** in this file use only `console.error` for logs, never `console.log`. Writing to stdout breaks the MCP protocol.
 
+The committed `server/mcp.js` follows the same pattern but exposes five tools: `list_applications`, `get_application`, `add_application`, `update_status`, `tailor_application` (the last one reuses `tailorApplication` from the service layer).
+
 If `zod` causes a schema error, downgrade: `npm i zod@3`.
 
 Test with the MCP Inspector:
