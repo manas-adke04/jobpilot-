@@ -47,7 +47,10 @@ router.post("/:id/tailor", async (req, res) => {
     res.json(app);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "AI tailoring failed. Try again." });
+    res.status(500).json({
+      error: "AI tailoring failed. Try again.",
+      ...(process.env.NODE_ENV !== "production" && { detail: err.message }),
+    });
   }
 });
 
