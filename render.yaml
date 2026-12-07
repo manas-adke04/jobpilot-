@@ -3,7 +3,7 @@ services:
     name: jobpilot
     runtime: node
     plan: free
-    buildCommand: npm --prefix server install && npm --prefix client install && npm run build --prefix client
+    buildCommand: npm --prefix server install && npm --prefix client install --include=dev && npm run build --prefix client
     startCommand: node server/index.js
     healthCheckPath: /api/health
     envVars:

@@ -587,9 +587,10 @@ git push -u origin main
 
 2. **Atlas → Network Access → + Add IP Address → `0.0.0.0/0`** (Render's IPs change, so the whole range is needed; it's a dev project, revisit before storing anything real).
 3. **Render** → New → **Blueprint** → connect the repo (picks up `render.yaml`), or New → **Web Service** with:
-   - **Build Command:** `npm --prefix server install && npm --prefix client install && npm run build --prefix client`
+   - **Build Command:** `npm --prefix server install && npm --prefix client install --include=dev && npm run build --prefix client`
    - **Start Command:** `node server/index.js`
    - **Root Directory:** leave empty
+   - **Note:** `--include=dev` is required — Render sets `NODE_ENV=production`, which makes `npm install` skip devDependencies like `vite`, and the build then fails with `vite: not found`.
 4. **Environment variables** (Blueprint asks for the two marked `sync: false`): `MONGO_URI`, `GEMINI_API_KEY`. `GEMINI_MODEL` and `NODE_ENV` come from `render.yaml`.
 5. Deploy. Render auto-detects `PORT`, which you already handle.
 
