@@ -24,7 +24,7 @@ Auth, analytics, reminders, drag-drop kanban = Day 2. Do not touch them today.
    - **Connect → Drivers** → copy the connection string
    - Add a database name before the `?`, e.g.:
      `mongodb+srv://user:pass@cluster0.xxxxx.mongodb.net/jobpilot?retryWrites=true&w=majority`
-2. **Gemini API key** (free): aistudio.google.com → **Get API key** → create. Note the model name shown in the docs (default used below: `gemini-2.5-flash`).
+2. **Gemini API key** (free): aistudio.google.com → **Get API key** → create. Note the model name shown in the docs (default used below: `gemini-3.5-flash`).
 3. **GitHub** account.
 
 ### Golden rules
@@ -92,7 +92,7 @@ Create `server/.env`:
 ```
 MONGO_URI=mongodb+srv://user:pass@cluster0.xxxxx.mongodb.net/jobpilot?retryWrites=true&w=majority
 GEMINI_API_KEY=your_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash
 PORT=5000
 ```
 
@@ -482,7 +482,7 @@ Commit.
 Replace `server/services/aiService.js`:
 
 ```js
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
 
 export async function tailorApplication({ company, role, jdText }) {
   const prompt = `You are helping a final-year web development student apply for a job.
